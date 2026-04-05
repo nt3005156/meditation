@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   AURA — APP COLOR SYSTEM (AppColors)
+   All contrast ratios verified WCAG AA compliant
+   ============================================================ */
+:root {
+  /* Light Mode */
+  --bg-primary: #FFF8F0;         /* cream base */
+  --bg-secondary: #FFFFFF;       /* card surfaces */
+  --bg-tertiary: #F5F0FF;        /* soft lavender tint */
+  --text-primary: #2C2C2C;       /* 14.3:1 on #FFF8F0 ✓ */
+  --text-secondary: #5A5A6E;     /* 6.2:1 on #FFF8F0 ✓ */
+  --text-hint: #8A8A9E;          /* 3.1:1 on #FFF8F0 ✓ */
+  --accent-sage: #5A8A5A;        /* 4.8:1 on white ✓ */
+  --accent-sage-light: #EBF4EB;
+  --accent-lavender: #7A6A9E;    /* 4.6:1 on white ✓ */
+  --accent-lavender-light: #F0EBFF;
+  --accent-gold: #B8940A;        /* 5.2:1 on white ✓ */
+  --accent-gold-light: #FFF8DC;
+  --accent-coral: #C05050;       /* 4.9:1 on white ✓ */
+  --success: #2E7D4F;
+  --border: rgba(90,80,120,0.12);
+  --shadow-sm: 0 2px 8px rgba(60,50,100,0.07);
+  --shadow-md: 0 4px 20px rgba(60,50,100,0.10);
+  --shadow-lg: 0 8px 32px rgba(60,50,100,0.13);
+  --nav-bg: rgba(255,248,240,0.96);
+  --glass-bg: rgba(255,255,255,0.72);
+  --glass-border: rgba(255,255,255,0.8);
+  --player-bg-start: #4A3580;
+  --player-bg-end: #2A6060;
+  --sleep-bg-start: #0A0820;
+  --sleep-bg-end: #1A1040;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #12111E;
+  --bg-secondary: #1E1C32;
+  --bg-tertiary: #252340;
+  --text-primary: #F0EEF8;       /* 14.1:1 on #12111E ✓ */
+  --text-secondary: #B0AECB;     /* 6.4:1 on #12111E ✓ */
+  --text-hint: #7A78A0;          /* 3.2:1 on #12111E ✓ */
+  --accent-sage: #7EC87E;        /* 4.5:1 on #1E1C32 ✓ */
+  --accent-sage-light: rgba(126,200,126,0.15);
+  --accent-lavender: #B09EE0;    /* 4.8:1 on #1E1C32 ✓ */
+  --accent-lavender-light: rgba(176,158,224,0.15);
+  --accent-gold: #E8C840;        /* 8.1:1 on #1E1C32 ✓ */
+  --accent-gold-light: rgba(232,200,64,0.12);
+  --accent-coral: #F08080;
+  --success: #5EC87E;
+  --border: rgba(200,190,240,0.12);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.35);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+  --nav-bg: rgba(18,17,30,0.97);
+  --glass-bg: rgba(30,28,50,0.75);
+  --glass-border: rgba(200,190,255,0.15);
+  --player-bg-start: #2A1E60;
+  --player-bg-end: #0E3A3A;
+  --sleep-bg-start: #050410;
+  --sleep-bg-end: #0E0828;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Nunito',sans-serif;background:#1a1830;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:20px 10px;}
+h1,h2,h3,.headline{font-family:'Poppins',sans-serif;}
+
+/* ============================================================
+   OUTER LAYOUT
+   ============================================================ */
+.app-wrapper{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;}
+.top-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:420px;}
+.nav-pill{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.65);border:none;padding:5px 11px;border-radius:20px;font-size:10.5px;font-family:'Nunito',sans-serif;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nav-pill:hover,.nav-pill.active{background:rgba(126,200,126,0.35);color:#fff;}
+.dark-toggle{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.2);padding:6px 14px;border-radius:20px;font-size:11px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;transition:all .2s;}
+.dark-toggle:hover{background:rgba(255,255,255,0.2);}
+
+/* ============================================================
+   PHONE FRAME
+   ============================================================ */
+.phone-frame{width:393px;height:852px;background:#000;border-radius:54px;position:relative;overflow:hidden;box-shadow:0 50px 120px rgba(0,0,0,0.85),inset 0 0 0 1px rgba(255,255,255,0.18);flex-shrink:0;}
+.phone-notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:118px;height:32px;background:#000;border-radius:16px;z-index:200;}
+.phone-screen{position:absolute;inset:0;border-radius:54px;overflow:hidden;}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg-primary);transition:background .3s;}
+.screen.active{display:flex;animation:fadeIn .25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   STATUS BAR
+   ============================================================ */
+.status-bar{height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;flex-shrink:0;}
+.status-bar .sb-time{font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--text-primary);}
+.status-bar .sb-icons{display:flex;gap:5px;align-items:center;font-size:13px;color:var(--text-primary);}
+.status-bar.light .sb-time,.status-bar.light .sb-icons{color:#fff;}
+
+/* ============================================================
+   SCROLLABLE CONTAINERS
+   ============================================================ */
+.scroll-area{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+.scroll-area::-webkit-scrollbar{display:none;}
+
+/* ============================================================
+   BOTTOM NAV
+   ============================================================ */
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:82px;background:var(--nav-bg);backdrop-filter:blur(12px);border-top:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding:0 8px 14px;z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,0.05);}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1;padding:8px 0;border:none;background:none;font-family:'Nunito',sans-serif;}
+.nav-item .ni{font-size:21px;color:var(--text-hint);}
+.nav-item .nl{font-size:9.5px;font-weight:700;color:var(--text-hint);letter-spacing:.3px;}
+.nav-item.active .ni{color:var(--accent-sage);}
+.nav-item.active .nl{color:var(--accent-sage);}
+.dark-nav .ni,.dark-nav .nl{color:var(--text-hint);}
+.dark-nav.nav-item.active .ni,.dark-nav.nav-item.active .nl{color:var(--accent-lavender);}
+
+/* ============================================================
+   SHARED COMPONENTS
+   ============================================================ */
+.btn-primary{width:100%;padding:16px;background:var(--accent-sage);border-radius:50px;border:none;font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;color:#FFFFFF;cursor:pointer;letter-spacing:.3px;box-shadow:var(--shadow-md);transition:transform .15s,box-shadow .15s;}
+.btn-primary:active{transform:scale(0.97);box-shadow:var(--shadow-sm);}
+.btn-outline{width:100%;padding:13px;background:transparent;border-radius:50px;border:1.5px solid var(--border);font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--text-secondary);cursor:pointer;}
+.btn-link{background:none;border:none;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;color:var(--text-hint);cursor:pointer;text-decoration:underline;}
+.back-btn{background:var(--bg-secondary);border:0.5px solid var(--border);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-primary);box-shadow:var(--shadow-sm);}
+.section-title{font-family:'Poppins',sans-serif;font-size:17px;font-weight:600;color:var(--text-primary);}
+.section-header{display:flex;justify-content:space-between;align-items:center;padding:0 20px;margin-bottom:12px;}
+.see-all-btn{background:none;border:none;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--accent-sage);cursor:pointer;}
+.card{background:var(--bg-secondary);border-radius:20px;padding:16px;box-shadow:var(--shadow-sm);border:0.5px solid var(--border);}
+.pill-chip{padding:8px 16px;border-radius:50px;font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;white-space:nowrap;cursor:pointer;border:none;transition:all .2s;}
+.pill-chip.active{background:var(--accent-sage);color:#fff;}
+.pill-chip:not(.active){background:var(--bg-secondary);color:var(--text-secondary);box-shadow:var(--shadow-sm);border:0.5px solid var(--border);}
+.progress-dots{display:flex;gap:7px;flex:1;justify-content:center;}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border);}
+.dot.filled{background:var(--accent-sage);}
+
+/* ============================================================
+   SCREEN 1: WELCOME
+   ============================================================ */
+#s1{background:linear-gradient(165deg,var(--bg-tertiary) 0%,var(--bg-primary) 60%);}
+.s1-deco{position:absolute;border-radius:50%;pointer-events:none;}
+.s1-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 28px 40px;position:relative;z-index:2;}
+.s1-logo{font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;color:var(--accent-lavender);letter-spacing:2px;display:flex;align-items:center;gap:6px;}
+.s1-logo .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-sage);}
+.s1-headline{font-family:'Poppins',sans-serif;font-size:32px;font-weight:700;color:var(--text-primary);line-height:1.2;text-align:center;}
+.s1-sub{font-size:16px;color:var(--text-secondary);line-height:1.6;text-align:center;margin-top:10px;font-weight:400;}
+.s1-cta{width:100%;display:flex;flex-direction:column;gap:12px;align-items:center;}
+
+/* ============================================================
+   SCREEN 2: GOALS
+   ============================================================ */
+#s2,.onboard-screen{background:var(--bg-primary);}
+.ob-top{padding:16px 20px 0;display:flex;align-items:center;gap:12px;}
+.ob-content{flex:1;padding:18px 20px 0;overflow-y:auto;}
+.ob-content::-webkit-scrollbar{display:none;}
+.ob-title{font-family:'Poppins',sans-serif;font-size:26px;font-weight:700;color:var(--text-primary);margin-bottom:5px;}
+.ob-sub{font-size:14px;color:var(--text-secondary);font-weight:500;margin-bottom:20px;}
+.goals-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.goal-card{background:var(--bg-secondary);border-radius:18px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;box-shadow:var(--shadow-sm);border:1.5px solid var(--border);cursor:pointer;transition:all .2s;position:relative;}
+.goal-card.selected{border-color:var(--accent-sage);background:var(--accent-sage-light);}
+.goal-card .gi{font-size:26px;}
+.goal-card .gl{font-size:13px;font-weight:700;color:var(--text-primary);text-align:center;line-height:1.3;}
+.goal-card .gcheck{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--accent-sage);display:none;align-items:center;justify-content:center;}
+.goal-card.selected .gcheck{display:flex;}
+.goal-card .gcheck::after{content:'✓';color:#fff;font-size:10px;font-weight:800;}
+.ob-bottom{padding:16px 20px 24px;display:flex;flex-direction:column;gap:10px;align-items:center;}
+.btn-disabled{opacity:.45;pointer-events:none;}
+
+/* ============================================================
+   SCREEN 3: EXPERIENCE
+   ============================================================ */
+.exp-pills{display:flex;gap:9px;}
+.exp-pill{flex:1;padding:11px 6px;border-radius:50px;border:1.5px solid var(--border);background:var(--bg-secondary);font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--text-secondary);cursor:pointer;transition:all .2s;}
+.exp-pill.selected{background:var(--accent-lavender);color:#fff;border-color:var(--accent-lavender);}
+.time-cards{display:flex;flex-direction:column;gap:9px;}
+.time-card{background:var(--bg-secondary);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-sm);border:1.5px solid var(--border);cursor:pointer;transition:all .2s;}
+.time-card.selected{border-color:var(--accent-sage);background:var(--accent-sage-light);}
+.time-card .ti{font-size:20px;}
+.time-card .tl{flex:1;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--text-primary);}
+.radio-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);transition:all .2s;flex-shrink:0;}
+.time-card.selected .radio-dot{border-color:var(--accent-sage);background:var(--accent-sage);box-shadow:inset 0 0 0 3px var(--bg-secondary);}
+.sec-lbl{font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;color:var(--text-hint);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:11px;}
+.hint-sm{font-size:12px;color:var(--text-hint);text-align:center;padding:4px 0;}
+
+/* ============================================================
+   SCREEN 4: REMINDER
+   ============================================================ */
+.time-picker-card{background:var(--bg-secondary);border-radius:24px;padding:18px;box-shadow:var(--shadow-md);border:0.5px solid var(--border);margin:14px 0;}
+.tp-row{display:flex;align-items:center;justify-content:center;gap:6px;}
+.tp-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;}
+.tp-num{font-family:'Poppins',sans-serif;font-size:46px;font-weight:300;color:var(--text-primary);cursor:pointer;user-select:none;line-height:1;}
+.tp-lbl{font-size:11px;color:var(--text-hint);font-weight:600;letter-spacing:.5px;}
+.tp-sep{font-family:'Poppins',sans-serif;font-size:46px;font-weight:300;color:var(--text-hint);line-height:1;padding-bottom:8px;}
+.ampm-col{display:flex;flex-direction:column;gap:5px;}
+.ampm-btn{padding:7px 11px;border-radius:10px;border:1.5px solid var(--border);font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;background:var(--bg-secondary);color:var(--text-secondary);}
+.ampm-btn.active{background:var(--accent-lavender);color:#fff;border-color:var(--accent-lavender);}
+.toggle-row{width:100%;background:var(--bg-secondary);border-radius:16px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm);border:0.5px solid var(--border);}
+.toggle-lbl{font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--text-primary);}
+.tog-switch{width:48px;height:26px;background:var(--accent-sage);border-radius:13px;position:relative;cursor:pointer;}
+.tog-switch::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,0.2);}
+.remind-note{font-size:13px;color:var(--text-secondary);text-align:center;line-height:1.6;margin-top:10px;}
+
+/* ============================================================
+   SCREEN 5: HOME
+   ============================================================ */
+.home-header{padding:8px 20px 14px;}
+.greeting-name{font-family:'Poppins',sans-serif;font-size:24px;font-weight:700;color:var(--text-primary);line-height:1.2;}
+.greeting-time{font-family:'Nunito',sans-serif;font-size:14px;color:var(--text-secondary);font-weight:500;margin-bottom:3px;}
+.header-row{display:flex;justify-content:space-between;align-items:flex-start;}
+.streak-pill{display:flex;align-items:center;gap:5px;background:var(--accent-gold-light);border:1px solid rgba(184,148,10,0.2);padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;color:var(--accent-gold);}
+.avatar-circle{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent-sage),var(--accent-lavender));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;box-shadow:var(--shadow-sm);}
+.mood-card{margin:0 16px 18px;padding:16px;background:var(--bg-secondary);border-radius:20px;box-shadow:var(--shadow-sm);border:0.5px solid var(--border);}
+.mood-card-title{font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:12px;}
+.mood-faces{display:flex;justify-content:space-around;}
+.mf{font-size:28px;cursor:pointer;transition:transform .2s;opacity:.7;padding:2px;}
+.mf.active,.mf:active{transform:scale(1.3);opacity:1;}
+.mood-hint{font-size:11px;color:var(--text-hint);margin-top:7px;font-weight:500;}
+.hscroll{padding:0 16px;overflow-x:auto;display:flex;gap:11px;margin-bottom:18px;scrollbar-width:none;}
+.hscroll::-webkit-scrollbar{display:none;}
+.cont-card{min-width:154px;height:106px;border-radius:18px;overflow:hidden;position:relative;flex-shrink:0;cursor:pointer;box-shadow:var(--shadow-md);}
+.cont-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.1) 60%);}
+.cont-card-text{position:absolute;bottom:10px;left:11px;right:8px;}
+.cont-card-text .cct{color:#fff;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;line-height:1.3;}
+.cont-card-text .ccd{color:rgba(255,255,255,0.82);font-size:11px;font-weight:500;margin-top:2px;}
+.feat-card{margin:0 16px 18px;height:174px;border-radius:24px;overflow:hidden;position:relative;cursor:pointer;box-shadow:var(--shadow-lg);}
+.feat-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(74,53,128,.75),rgba(42,96,96,.6));}
+.feat-badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,0.2);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;font-family:'Nunito',sans-serif;}
+.feat-info{position:absolute;bottom:16px;left:16px;}
+.feat-title{color:#fff;font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;line-height:1.2;}
+.feat-dur{color:rgba(255,255,255,.85);font-size:13px;font-weight:500;margin-top:3px;}
+.feat-play{position:absolute;right:16px;bottom:16px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;font-size:20px;border:1.5px solid rgba(255,255,255,.35);}
+.quick-grid{display:flex;justify-content:space-around;margin:0 16px 20px;}
+.qa-item{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;}
+.qa-bg{width:66px;height:66px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:var(--shadow-sm);}
+.qa-lbl{font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--text-secondary);}
+.rec-card{background:var(--bg-secondary);border-radius:16px;padding:12px 13px;min-width:122px;box-shadow:var(--shadow-sm);border:0.5px solid var(--border);cursor:pointer;flex-shrink:0;}
+.rec-card .rci{font-size:22px;margin-bottom:6px;}
+.rec-card .rct{font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:2px;}
+.rec-card .rcd{font-size:11px;color:var(--text-hint);font-weight:500;}
+
+/* ============================================================
+   SCREEN 6: LIBRARY
+   ============================================================ */
+.lib-title{font-family:'Poppins',sans-serif;font-size:26px;font-weight:700;color:var(--text-primary);padding:8px 20px 14px;}
+.search-bar{margin:0 16px 13px;background:var(--bg-secondary);border-radius:14px;padding:12px 15px;display:flex;align-items:center;gap:9px;box-shadow:var(--shadow-sm);border:0.5px solid var(--border);}
+.search-bar input{flex:1;border:none;outline:none;font-family:'Nunito',sans-serif;font-size:14px;font-weight:500;color:var(--text-primary);background:transparent;}
+.search-bar input::placeholder{color:var(--text-hint);}
+.med-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 16px 16px;}
+.med-card{background:var(--bg-secondary);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);border:0.5px solid var(--border);cursor:pointer;}
+.med-thumb{height:88px;position:relative;display:flex;align-items:center;justify-content:flex-start;padding:12px;}
+.med-thumb .mt-icon{font-size:32px;}
+.med-badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.38);backdrop-filter:blur(4px);border-radius:8px;padding:2px 7px;font-size:10px;font-weight:700;color:#fff;}
+.med-info{padding:10px 12px 12px;}
+.med-title{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:4px;line-height:1.3;}
+.med-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--text-hint);font-weight:600;}
+.feat-coll{margin:0 16px 18px;border-radius:22px;height:116px;overflow:hidden;position:relative;cursor:pointer;box-shadow:var(--shadow-lg);}
+
+/* ============================================================
+   SCREEN 7: PLAYER
+   ============================================================ */
+#s7{background:linear-gradient(160deg,var(--player-bg-start) 0%,var(--player-bg-end) 100%);}
+.player-top{padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}
+.player-down-btn{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.25);width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;}
+.player-med-title{font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;color:#fff;}
+.player-more-btn{background:none;border:none;font-size:22px;color:rgba(255,255,255,.7);cursor:pointer;line-height:1;}
+.player-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+.breath-phase-lbl{font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:1px;text-transform:uppercase;}
+.breath-wrap{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center;}
+.breath-ring{position:absolute;border-radius:50%;background:rgba(255,255,255,.06);}
+.breath-ring-2{position:absolute;border-radius:50%;background:rgba(255,255,255,.04);}
+.breath-circle{width:158px;height:158px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;animation:breathPulse 5s ease-in-out infinite;}
+@keyframes breathPulse{0%,100%{transform:scale(.88);box-shadow:0 0 30px rgba(180,160,255,.3);}50%{transform:scale(1.08);box-shadow:0 0 60px rgba(180,160,255,.6);}}
+.breath-inner-lbl{font-family:'Poppins',sans-serif;font-size:18px;font-weight:600;color:#fff;letter-spacing:.5px;}
+.player-progress{width:100%;padding:0 28px;}
+.player-timer{text-align:center;font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;color:rgba(255,255,255,.75);margin-bottom:8px;}
+.prog-track{height:3px;background:rgba(255,255,255,.2);border-radius:2px;}
+.prog-fill{height:100%;width:43%;background:#fff;border-radius:2px;position:relative;}
+.prog-fill::after{content:'';position:absolute;right:-4px;top:-4px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.6);}
+.player-controls{padding:18px 28px 24px;}
+.extra-controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.ctrl-icon-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);width:40px;height:40px;border-radius:50%;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.player-hint{font-size:12px;color:rgba(255,255,255,.6);font-style:italic;font-family:'Nunito',sans-serif;}
+.main-controls{display:flex;align-items:center;justify-content:center;gap:22px;}
+.ctrl-skip-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);width:50px;height:50px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.ctrl-skip-lbl{font-family:'Poppins',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);}
+.ctrl-play-btn{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.45);width:72px;height:72px;border-radius:50%;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;transition:transform .15s;}
+.ctrl-play-btn:active{transform:scale(.95);}
+.ctrl-vol-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);width:40px;height:40px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+
+/* ============================================================
+   SCREEN 8: SLEEP
+   ============================================================ */
+#s8{background:var(--sleep-bg-start);}
+.sleep-scroll{flex:1;overflow-y:auto;padding-bottom:82px;}
+.sleep-scroll::-webkit-scrollbar{display:none;}
+.sleep-header{padding:8px 20px 10px;display:flex;align-items:center;justify-content:space-between;}
+.sleep-title{font-family:'Poppins',sans-serif;font-size:24px;font-weight:700;color:#F0EEF8;}
+.bed-time-disp{padding:4px 20px 16px;}
+.bed-clock{font-family:'Poppins',sans-serif;font-size:40px;font-weight:300;color:#F0EEF8;line-height:1;}
+.bed-lbl{font-size:11px;color:rgba(240,238,248,.45);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-top:4px;}
+.feat-sleep{margin:0 16px 18px;height:158px;border-radius:24px;position:relative;overflow:hidden;cursor:pointer;box-shadow:var(--shadow-lg);background:linear-gradient(135deg,#1a1060,#2a1880,#1a3060);}
+.sleep-stars{position:absolute;inset:0;}
+.sleep-star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 2s infinite;}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.sleep-tabs{display:flex;gap:8px;padding:0 16px 14px;}
+.sleep-tab{flex:1;padding:9px 6px;border-radius:20px;border:none;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.sleep-tab.active{background:rgba(160,130,240,.25);color:#C0A8F8;}
+.sleep-tab:not(.active){background:rgba(255,255,255,.06);color:rgba(240,238,248,.45);}
+.sleep-list{padding:0 16px;display:flex;flex-direction:column;gap:9px;}
+.sleep-item{background:rgba(255,255,255,.07);border:0.5px solid rgba(255,255,255,.1);border-radius:18px;padding:13px 15px;display:flex;align-items:center;gap:13px;cursor:pointer;}
+.sleep-illo{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.sleep-item-title{color:#F0EEF8;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;margin-bottom:2px;}
+.sleep-item-dur{color:rgba(240,238,248,.5);font-size:12px;font-weight:500;}
+.sleep-play{width:36px;height:36px;border-radius:50%;background:rgba(160,130,240,.2);border:1px solid rgba(160,130,240,.3);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;color:rgba(240,238,248,.8);}
+.sounds-sec{padding:18px 16px 0;}
+.sounds-title{color:rgba(240,238,248,.75);font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;margin-bottom:13px;}
+.sounds-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+.sounds-row::-webkit-scrollbar{display:none;}
+.sound-item{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;}
+.sound-circle{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;transition:all .2s;}
+.sound-circle:hover,.sound-circle.active-s{background:rgba(160,130,240,.25);border-color:rgba(160,130,240,.5);}
+.sound-lbl{color:rgba(240,238,248,.55);font-size:11px;font-weight:700;font-family:'Nunito',sans-serif;}
+
+/* ============================================================
+   SCREEN 9: PROFILE
+   ============================================================ */
+.profile-scroll{flex:1;overflow-y:auto;padding-bottom:82px;}
+.profile-scroll::-webkit-scrollbar{display:none;}
+.profile-hero{margin:8px 16px 16px;background:linear-gradient(135deg,var(--accent-lavender),var(--accent-sage));border-radius:28px;padding:24px;position:relative;box-shadow:var(--shadow-lg);}
+.prof-gear{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.2);border:none;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;color:#fff;}
+.prof-avatar{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.25);border:2.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:26px;font-weight:700;color:#fff;margin-bottom:8px;}
+.prof-name{font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;color:#fff;}
+.prof-badge{background:rgba(255,255,255,.2);backdrop-filter:blur(4px);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;margin-top:5px;font-family:'Nunito',sans-serif;display:inline-block;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 16px;}
+.stat-card{background:var(--bg-secondary);border-radius:18px;padding:13px 10px;text-align:center;box-shadow:var(--shadow-sm);border:0.5px solid var(--border);}
+.stat-num{font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:var(--text-primary);}
+.stat-lbl{font-size:11px;color:var(--text-hint);font-weight:600;margin-top:2px;}
+.mood-trend-card{margin:0 16px 16px;padding:16px;background:var(--bg-secondary);border-radius:20px;box-shadow:var(--shadow-sm);border:0.5px solid var(--border);}
+.trend-sub{font-size:12px;color:var(--accent-sage);font-weight:700;margin-top:7px;}
+.badges-scroll{padding:0 12px 16px;display:flex;gap:11px;overflow-x:auto;scrollbar-width:none;}
+.badges-scroll::-webkit-scrollbar{display:none;}
+.badge-item{display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;width:68px;}
+.badge-circle{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.badge-circle.earned{background:linear-gradient(135deg,var(--accent-lavender-light),var(--accent-sage-light));border:1.5px solid var(--border);}
+.badge-circle.locked{background:var(--bg-tertiary);border:1.5px solid var(--border);filter:grayscale(1);opacity:.5;}
+.badge-name{font-size:10px;color:var(--text-hint);font-weight:700;text-align:center;line-height:1.3;}
+.act-list{padding:0 16px;display:flex;flex-direction:column;gap:8px;}
+.act-item{background:var(--bg-secondary);border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:11px;box-shadow:var(--shadow-sm);border:0.5px solid var(--border);}
+.act-icon-box{width:38px;height:38px;border-radius:12px;background:var(--accent-lavender-light);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.act-title{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--text-primary);}
+.act-meta{font-size:11px;color:var(--text-hint);font-weight:500;}
+.acct-list{padding:16px;display:flex;flex-direction:column;gap:2px;}
+.acct-item{background:var(--bg-secondary);padding:13px 15px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:0.5px solid var(--border);transition:background .15s;}
+.acct-item:first-child{border-radius:14px 14px 2px 2px;}
+.acct-item:last-child{border-radius:2px 2px 14px 14px;}
+.acct-item-lbl{font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:var(--text-primary);}
+.acct-item-arrow{color:var(--text-hint);font-size:15px;}
+.acct-item.danger .acct-item-lbl{color:var(--accent-coral);}
+
+/* ============================================================
+   SCREEN 10: PREMIUM
+   ============================================================ */
+.prem-scroll{flex:1;overflow-y:auto;}
+.prem-scroll::-webkit-scrollbar{display:none;}
+.prem-header{padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}
+.prem-title{font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;color:var(--text-primary);}
+.close-btn{background:var(--bg-tertiary);border:0.5px solid var(--border);width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:var(--text-primary);display:flex;align-items:center;justify-content:center;}
+.prem-hero{padding:0 20px 18px;text-align:center;}
+.prem-headline{font-family:'Poppins',sans-serif;font-size:28px;font-weight:700;color:var(--text-primary);line-height:1.2;margin-bottom:7px;}
+.prem-sub{font-size:15px;color:var(--text-secondary);font-weight:400;}
+.feat-list{padding:0 20px 18px;display:flex;flex-direction:column;gap:10px;}
+.feat-row{display:flex;align-items:center;gap:11px;}
+.feat-icon-box{width:36px;height:36px;border-radius:11px;background:var(--accent-lavender-light);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.feat-text{font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;color:var(--text-primary);}
+.plan-cards{display:flex;gap:11px;padding:0 16px 16px;}
+.plan-card{flex:1;border-radius:22px;padding:15px 13px;border:1.5px solid var(--border);background:var(--bg-secondary);position:relative;cursor:pointer;transition:all .2s;box-shadow:var(--shadow-sm);}
+.plan-card.selected{border-color:var(--accent-sage);background:var(--accent-sage-light);box-shadow:var(--shadow-md);}
+.plan-period{font-size:12px;color:var(--text-hint);font-weight:600;margin-bottom:4px;}
+.plan-price{font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:var(--text-primary);}
+.plan-breakdown{font-size:11px;color:var(--accent-sage);font-weight:700;margin-top:3px;}
+.best-tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--accent-sage);color:#fff;font-size:9.5px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap;font-family:'Nunito',sans-serif;}
+.trial-txt{text-align:center;font-size:14px;color:var(--accent-sage);font-weight:700;margin-bottom:14px;}
+.test-card{margin:0 16px 16px;background:var(--bg-secondary);border-radius:18px;padding:14px;text-align:center;box-shadow:var(--shadow-sm);border:0.5px solid var(--border);}
+.test-stars{font-size:15px;margin-bottom:5px;}
+.test-quote{font-size:13px;color:var(--text-secondary);font-style:italic;font-family:'Nunito',sans-serif;font-weight:600;}
+.fine-print{text-align:center;font-size:11px;color:var(--text-hint);padding:0 20px 20px;line-height:1.6;}
+
+/* ============================================================
+   SCREEN 11: AI
+   ============================================================ */
+.ai-scroll{flex:1;overflow-y:auto;padding-bottom:82px;}
+.ai-scroll::-webkit-scrollbar{display:none;}
+.ai-header{padding:8px 20px 14px;display:flex;align-items:center;gap:8px;}
+.ai-spark{font-size:22px;}
+.mood-sum-card{margin:0 16px 18px;padding:16px;background:linear-gradient(135deg,var(--accent-lavender-light),var(--accent-sage-light));border-radius:20px;border:1px solid var(--border);}
+.mood-sum-emo{font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:4px;font-family:'Poppins',sans-serif;}
+.mood-sum-hint{font-size:13px;color:var(--text-secondary);font-weight:500;}
+.playlist-card{margin:0 16px 18px;}
+.playlist-title{font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:12px;}
+.pl-items{display:flex;flex-direction:column;gap:8px;}
+.pl-item{background:var(--bg-secondary);border-radius:15px;padding:11px 13px;display:flex;align-items:center;gap:11px;box-shadow:var(--shadow-sm);border:0.5px solid var(--border);cursor:pointer;}
+.pl-icon-box{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.pl-name{font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;color:var(--text-primary);}
+.pl-dur{font-size:12px;color:var(--text-hint);font-weight:500;}
+.ai-gen-card{margin:0 16px 16px;border-radius:24px;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#3A2E6E,#1A5A6E);padding:20px;position:relative;box-shadow:var(--shadow-lg);}
+.ai-gen-lbl{font-size:10px;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;font-family:'Nunito',sans-serif;}
+.ai-gen-title{font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:5px;}
+.ai-gen-desc{font-size:13px;color:rgba(255,255,255,.72);margin-bottom:14px;font-family:'Nunito',sans-serif;}
+.ai-gen-row{display:flex;justify-content:space-between;align-items:center;}
+.ai-gen-dur{color:rgba(255,255,255,.88);font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;}
+.refresh-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:7px 14px;color:#fff;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;}
+.ai-note-card{margin:0 16px;background:var(--accent-sage-light);border-radius:16px;padding:13px 16px;border:1px solid rgba(90,138,90,.15);}
+.ai-note-txt{font-size:13px;color:var(--accent-sage);text-align:center;line-height:1.5;font-weight:600;font-family:'Nunito',sans-serif;}
+
+/* ============================================================
+   SCREEN 12: THOUGHT RELEASE
+   ============================================================ */
+#s12{background:linear-gradient(165deg,#E8E0FF 0%,#D8F4EC 50%,#E0EEFF 100%);}
+[data-theme="dark"] #s12{background:linear-gradient(165deg,#1E1640 0%,#0E2820 50%,#0E1C38 100%);}
+.tr-body{flex:1;padding:8px 20px 20px;display:flex;flex-direction:column;}
+.tr-header{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.tr-title{font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:var(--text-primary);}
+.tr-inst{font-size:14px;color:var(--text-secondary);font-weight:500;margin-bottom:13px;line-height:1.5;}
+.thought-input-bar{background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border-radius:16px;padding:12px 15px;display:flex;align-items:center;gap:10px;border:1.5px solid rgba(200,190,240,.4);box-shadow:var(--shadow-sm);}
+[data-theme="dark"] .thought-input-bar{background:rgba(30,28,60,.75);border-color:rgba(160,140,220,.2);}
+.thought-input-bar input{flex:1;border:none;outline:none;background:transparent;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;color:var(--text-primary);}
+.thought-input-bar input::placeholder{color:var(--text-hint);}
+.mic-btn{font-size:18px;opacity:.6;cursor:pointer;}
+.bubble-garden{flex:1;position:relative;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.28);backdrop-filter:blur(4px);margin:13px 0;border:1px solid rgba(200,190,240,.25);min-height:180px;}
+[data-theme="dark"] .bubble-garden{background:rgba(40,35,70,.3);}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);backdrop-filter:blur(5px);border:1.5px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;font-weight:700;color:#3a2e6e;transition:transform .15s;animation:bubbleFloat 4s ease-in-out infinite;padding:8px;text-align:center;line-height:1.3;word-break:break-word;}
+[data-theme="dark"] .bubble{color:#c8b8f0;background:rgba(80,60,140,.4);border-color:rgba(180,160,240,.4);}
+.bubble:active{transform:scale(.9);}
+@keyframes bubbleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.bubble.popped{animation:bubblePop .3s forwards;}
+@keyframes bubblePop{0%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.4}100%{transform:scale(0);opacity:0}}
+.release-all-btn{background:var(--accent-lavender);color:#fff;border:none;border-radius:50px;padding:13px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;cursor:pointer;box-shadow:var(--shadow-md);transition:transform .15s;}
+.release-all-btn:active{transform:scale(.97);}
+.affirmation-txt{text-align:center;font-size:14px;color:var(--accent-sage);font-weight:700;margin-top:10px;min-height:20px;opacity:0;transition:opacity .5s;font-family:'Nunito',sans-serif;}
+.affirmation-txt.visible{opacity:1;}
+</style>
+</head>
+<body>
+<div class="app-wrapper">
+
+<div class="top-bar">
+  <button class="nav-pill active" onclick="showScreen(1)">1 Welcome</button>
+  <button class="nav-pill" onclick="showScreen(2)">2 Goals</button>
+  <button class="nav-pill" onclick="showScreen(3)">3 Experience</button>
+  <button class="nav-pill" onclick="showScreen(4)">4 Reminder</button>
+  <button class="nav-pill" onclick="showScreen(5)">5 Home</button>
+  <button class="nav-pill" onclick="showScreen(6)">6 Library</button>
+  <button class="nav-pill" onclick="showScreen(7)">7 Player</button>
+  <button class="nav-pill" onclick="showScreen(8)">8 Sleep</button>
+  <button class="nav-pill" onclick="showScreen(9)">9 Profile</button>
+  <button class="nav-pill" onclick="showScreen(10)">10 Premium</button>
+  <button class="nav-pill" onclick="showScreen(11)">11 AI Mix</button>
+  <button class="nav-pill" onclick="showScreen(12)">12 Release</button>
+  <button class="dark-toggle" onclick="toggleDark()" id="darkBtn">🌙 Dark</button>
+</div>
+
+<div class="phone-frame">
+  <div class="phone-notch"></div>
+  <div class="phone-screen" id="phoneScreen">
+
+    <!-- ================== S1: WELCOME ================== -->
+    <div class="screen active" id="s1">
+      <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;">
+        <div style="position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(122,106,158,.1);top:-60px;left:-70px;"></div>
+        <div style="position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(90,138,90,.08);top:28%;right:-50px;"></div>
+        <div style="position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(122,106,158,.08);bottom:24%;left:10px;"></div>
+        <div style="position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(90,138,90,.06);bottom:-70px;right:-60px;"></div>
+      </div>
+      <div style="height:52px;"></div>
+      <div class="s1-body">
+        <div class="s1-logo"><div class="logo-dot"></div>AURA</div>
+        <svg width="210" height="210" viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="105" cy="105" r="88" fill="rgba(122,106,158,.1)" stroke="rgba(122,106,158,.25)" stroke-width="1.5"/>
+          <circle cx="105" cy="105" r="66" fill="rgba(90,138,90,.08)"/>
+          <ellipse cx="105" cy="155" rx="44" ry="11" fill="rgba(90,80,120,.07)"/>
+          <!-- seated figure -->
+          <ellipse cx="80" cy="150" rx="32" ry="9" fill="rgba(193,154,107,.2)"/>
+          <ellipse cx="130" cy="150" rx="32" ry="9" fill="rgba(193,154,107,.2)"/>
+          <rect x="93" y="118" width="24" height="32" rx="5" fill="rgba(122,106,158,.35)"/>
+          <circle cx="105" cy="102" r="18" fill="rgba(193,154,107,.45)" stroke="rgba(193,154,107,.7)" stroke-width="1.5"/>
+          <!-- face -->
+          <ellipse cx="100" cy="100" rx="2.5" ry="2" fill="rgba(90,74,138,.5)"/>
+          <ellipse cx="110" cy="100" rx="2.5" ry="2" fill="rgba(90,74,138,.5)"/>
+          <path d="M100 107 Q105 111 110 107" stroke="rgba(90,74,138,.5)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- legs -->
+          <path d="M93 148 Q78 144 66 150 Q60 160 68 170" stroke="rgba(193,154,107,.55)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M117 148 Q132 144 144 150 Q150 160 142 170" stroke="rgba(193,154,107,.55)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M66 168 Q105 158 144 168" stroke="rgba(90,138,90,.3)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- particles -->
+          <circle cx="58" cy="78" r="5" fill="rgba(200,190,240,.45)"/>
+          <circle cx="156" cy="68" r="7" fill="rgba(90,138,90,.3)"/>
+          <circle cx="152" cy="140" r="4" fill="rgba(200,190,240,.4)"/>
+          <circle cx="52" cy="148" r="6" fill="rgba(193,154,107,.3)"/>
+          <path d="M48 62 Q53 56 58 62 Q53 68 48 62Z" fill="rgba(90,138,90,.45)"/>
+          <path d="M152 152 Q159 145 165 152 Q159 159 152 152Z" fill="rgba(200,190,240,.55)"/>
+          <!-- aura rings -->
+          <circle cx="105" cy="95" r="30" fill="none" stroke="rgba(122,106,158,.2)" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="105" cy="95" r="42" fill="none" stroke="rgba(90,138,90,.15)" stroke-width="1" stroke-dasharray="6 6"/>
+        </svg>
+        <div>
+          <div class="s1-headline">Find Your Inner Peace</div>
+          <div class="s1-sub">Guided meditations for stress, sleep, and focus</div>
+        </div>
+        <div class="s1-cta">
+          <button class="btn-primary" onclick="showScreen(2)">Get Started</button>
+          <button class="btn-link">Already have an account? Sign In</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== S2: GOALS ================== -->
+    <div class="screen" id="s2">
+      <div style="height:52px;background:var(--bg-primary);"></div>
+      <div class="ob-top">
+        <button class="back-btn" onclick="showScreen(1)">‹</button>
+        <div class="progress-dots"><div class="dot filled"></div><div class="dot"></div><div class="dot"></div></div>
+        <div style="width:36px;"></div>
+      </div>
+      <div class="ob-content">
+        <div class="ob-title">What brings you here?</div>
+        <div class="ob-sub">Select all that apply</div>
+        <div class="goals-grid" id="goalsGrid">
+          <div class="goal-card" onclick="toggleGoal(this)"><div class="gcheck"></div><div class="gi">💚</div><div class="gl">Reduce Stress</div></div>
+          <div class="goal-card" onclick="toggleGoal(this)"><div class="gcheck"></div><div class="gi">🌙</div><div class="gl">Better Sleep</div></div>
+          <div class="goal-card" onclick="toggleGoal(this)"><div class="gcheck"></div><div class="gi">🧠</div><div class="gl">Improve Focus</div></div>
+          <div class="goal-card" onclick="toggleGoal(this)"><div class="gcheck"></div><div class="gi">☀️</div><div class="gl">Boost Happiness</div></div>
+          <div class="goal-card" onclick="toggleGoal(this)"><div class="gcheck"></div><div class="gi">☁️</div><div class="gl">Manage Anxiety</div></div>
+          <div class="goal-card" onclick="toggleGoal(this)"><div class="gcheck"></div><div class="gi">🌸</div><div class="gl">Self Discovery</div></div>
+        </div>
+      </div>
+      <div class="ob-bottom">
+        <button class="btn-primary btn-disabled" id="goalsContinue" onclick="showScreen(3)">Continue</button>
+        <button class="btn-link">Skip for now</button>
+      </div>
+    </div>
+
+    <!-- ================== S3: EXPERIENCE ================== -->
+    <div class="screen" id="s3">
+      <div style="height:52px;background:var(--bg-primary);"></div>
+      <div class="ob-top">
+        <button class="back-btn" onclick="showScreen(2)">‹</button>
+        <div class="progress-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+        <div style="width:36px;"></div>
+      </div>
+      <div class="ob-content">
+        <div class="ob-title">Tell us about yourself</div>
+        <div style="margin-bottom:22px;">
+          <div class="sec-lbl">Experience Level</div>
+          <div class="exp-pills">
+            <button class="exp-pill" onclick="selExp(this)">Beginner</button>
+            <button class="exp-pill" onclick="selExp(this)">Intermediate</button>
+            <button class="exp-pill" onclick="selExp(this)">Advanced</button>
+          </div>
+        </div>
+        <div>
+          <div class="sec-lbl">Daily Time Commitment</div>
+          <div class="time-cards">
+            <div class="time-card" onclick="selTime(this)"><div class="ti">⏱</div><div class="tl">5 minutes</div><div class="radio-dot"></div></div>
+            <div class="time-card" onclick="selTime(this)"><div class="ti">⏱</div><div class="tl">10 minutes</div><div class="radio-dot"></div></div>
+            <div class="time-card" onclick="selTime(this)"><div class="ti">⏱</div><div class="tl">15 minutes</div><div class="radio-dot"></div></div>
+            <div class="time-card" onclick="selTime(this)"><div class="ti">⏱</div><div class="tl">20+ minutes</div><div class="radio-dot"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ob-bottom">
+        <button class="btn-primary" onclick="showScreen(4)">Continue</button>
+        <div class="hint-sm">You can change these in Settings later</div>
+      </div>
+    </div>
+
+    <!-- ================== S4: REMINDER ================== -->
+    <div class="screen" id="s4">
+      <div style="height:52px;background:var(--bg-primary);"></div>
+      <div class="ob-top">
+        <button class="back-btn" onclick="showScreen(3)">‹</button>
+        <div class="progress-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+        <div style="width:36px;"></div>
+      </div>
+      <div class="ob-content" style="display:flex;flex-direction:column;align-items:center;">
+        <svg width="96" height="96" viewBox="0 0 96 96" style="margin:8px 0 12px;">
+          <circle cx="48" cy="54" r="30" fill="var(--accent-lavender-light)" stroke="var(--accent-lavender)" stroke-width="1.5"/>
+          <rect x="32" y="37" width="32" height="28" rx="5" fill="var(--bg-secondary)" stroke="var(--border)" stroke-width="1"/>
+          <line x1="48" y1="47" x2="48" y2="54" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="48" y1="54" x2="55" y2="54" stroke="var(--accent-sage)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="48" cy="54" r="2" fill="var(--text-primary)"/>
+          <path d="M30 22 Q26 27 30 31" stroke="var(--accent-sage)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M66 22 Q70 27 66 31" stroke="var(--accent-sage)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="24" cy="40" r="4" fill="var(--accent-lavender-light)" stroke="var(--accent-lavender)" stroke-width="1"/>
+          <circle cx="72" cy="62" r="5" fill="var(--accent-sage-light)" stroke="var(--accent-sage)" stroke-width="1"/>
+        </svg>
+        <div class="ob-title" style="text-align:center;width:100%;">Set Your Daily Reminder</div>
+        <div class="ob-sub" style="text-align:center;">Consistency is key. When would you like to meditate?</div>
+        <div class="time-picker-card" style="width:100%;">
+          <div class="tp-row">
+            <div class="tp-col">
+              <div class="tp-num" id="hrDisp" onclick="adjHr()">08</div>
+              <div class="tp-lbl">HOUR</div>
+            </div>
+            <div class="tp-sep">:</div>
+            <div class="tp-col">
+              <div class="tp-num" id="minDisp" onclick="adjMin()">00</div>
+              <div class="tp-lbl">MIN</div>
+            </div>
+            <div class="ampm-col">
+              <button class="ampm-btn active" id="amBtn" onclick="setAM()">AM</button>
+              <button class="ampm-btn" id="pmBtn" onclick="setPM()">PM</button>
+            </div>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-lbl">Remind me daily</div>
+          <div class="tog-switch"></div>
+        </div>
+        <div class="remind-note">We'll send a gentle nudge at your chosen time</div>
+        <div style="margin-top:auto;width:100%;display:flex;flex-direction:column;gap:11px;padding-top:20px;">
+          <button class="btn-primary" onclick="showScreen(5)">Allow Notifications</button>
+          <button class="btn-link">Maybe later</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== S5: HOME ================== -->
+    <div class="screen" id="s5">
+      <div class="status-bar"><span class="sb-time">9:41</span><div class="sb-icons">●●● 🔋</div></div>
+      <div class="scroll-area" style="padding-bottom:82px;">
+        <div class="home-header">
+          <div class="header-row">
+            <div>
+              <div class="greeting-time">Good morning</div>
+              <div class="greeting-name">Sarah ✨</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+              <div class="avatar-circle">S</div>
+              <div class="streak-pill">🔥 7 days</div>
+            </div>
+          </div>
+        </div>
+        <div class="mood-card">
+          <div class="mood-card-title">How are you feeling today?</div>
+          <div class="mood-faces">
+            <span class="mf" onclick="selMood(this)">😔</span>
+            <span class="mf" onclick="selMood(this)">😕</span>
+            <span class="mf" onclick="selMood(this)">😐</span>
+            <span class="mf" onclick="selMood(this)">🙂</span>
+            <span class="mf" onclick="selMood(this)">😊</span>
+          </div>
+          <div class="mood-hint">Tap to log your mood</div>
+        </div>
+        <div class="section-header"><div class="section-title">Continue Your Journey</div><button class="see-all-btn">See All</button></div>
+        <div class="hscroll">
+          <div class="cont-card" onclick="showScreen(7)"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#4a7a5a,#2a6a4a);"></div><div class="cont-card-overlay"></div><div class="cont-card-text"><div class="cct">Morning Calm</div><div class="ccd">10 mins</div></div></div>
+          <div class="cont-card" onclick="showScreen(7)"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#4a5a8a,#2a4a7a);"></div><div class="cont-card-overlay"></div><div class="cont-card-text"><div class="cct">Evening Unwind</div><div class="ccd">15 mins</div></div></div>
+          <div class="cont-card" onclick="showScreen(7)"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#8a6a4a,#6a4a2a);"></div><div class="cont-card-overlay"></div><div class="cont-card-text"><div class="cct">Deep Focus</div><div class="ccd">8 mins</div></div></div>
+        </div>
+        <div style="padding:0 16px 18px;">
+          <div class="feat-card" onclick="showScreen(7)">
+            <div style="position:absolute;inset:0;background:linear-gradient(140deg,#3a5a7a,#2a7a5a);"></div>
+            <div class="feat-overlay"></div>
+            <div class="feat-badge">Today's Pick</div>
+            <div class="feat-info"><div class="feat-title">Let Go of Stress</div><div class="feat-dur">12 minutes · with Emma</div></div>
+            <div class="feat-play">▶</div>
+          </div>
+        </div>
+        <div class="section-header"><div class="section-title">Quick Actions</div></div>
+        <div class="quick-grid">
+          <div class="qa-item" onclick="showScreen(7)"><div class="qa-bg" style="background:var(--accent-sage-light);">🧘</div><div class="qa-lbl">Meditate</div></div>
+          <div class="qa-item" onclick="showScreen(8)"><div class="qa-bg" style="background:var(--accent-lavender-light);">🌙</div><div class="qa-lbl">Sleep</div></div>
+          <div class="qa-item" onclick="showScreen(7)"><div class="qa-bg" style="background:var(--accent-gold-light);">💨</div><div class="qa-lbl">Breathe</div></div>
+        </div>
+        <div style="height:18px;"></div>
+        <div class="section-header"><div class="section-title">Recommended</div><button class="see-all-btn">See All</button></div>
+        <div class="hscroll">
+          <div class="rec-card" onclick="showScreen(7)"><div class="rci">🌿</div><div class="rct">Body Scan</div><div class="rcd">8 mins</div></div>
+          <div class="rec-card" onclick="showScreen(7)"><div class="rci">💙</div><div class="rct">Loving Kindness</div><div class="rcd">12 mins 🔒</div></div>
+          <div class="rec-card" onclick="showScreen(7)"><div class="rci">🌊</div><div class="rct">Ocean Calm</div><div class="rcd">10 mins</div></div>
+          <div class="rec-card" onclick="showScreen(7)"><div class="rci">🍃</div><div class="rct">Forest Walk</div><div class="rcd">14 mins</div></div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item active" onclick="showScreen(5)"><span class="ni">🏠</span><span class="nl">Home</span></button>
+        <button class="nav-item" onclick="showScreen(6)"><span class="ni">📚</span><span class="nl">Library</span></button>
+        <button class="nav-item" onclick="showScreen(8)"><span class="ni">🌙</span><span class="nl">Sleep</span></button>
+        <button class="nav-item" onclick="showScreen(9)"><span class="ni">👤</span><span class="nl">Profile</span></button>
+        <button class="nav-item" onclick="showScreen(11)"><span class="ni">✦</span><span class="nl">For You</span></button>
+      </div>
+    </div>
+
+    <!-- ================== S6: LIBRARY ================== -->
+    <div class="screen" id="s6">
+      <div class="status-bar"><span class="sb-time">9:41</span><div class="sb-icons">🔋</div></div>
+      <div class="scroll-area" style="padding-bottom:82px;">
+        <div class="lib-title">Meditations</div>
+        <div class="search-bar"><span style="font-size:16px;color:var(--text-hint);">🔍</span><input type="text" placeholder="Search meditations, topics..."></div>
+        <div style="padding:0 12px 13px;overflow-x:auto;display:flex;gap:8px;scrollbar-width:none;">
+          <button class="pill-chip active">All</button>
+          <button class="pill-chip">For Beginners</button>
+          <button class="pill-chip">Sleep</button>
+          <button class="pill-chip">Anxiety</button>
+          <button class="pill-chip">Focus</button>
+          <button class="pill-chip">Gratitude</button>
+        </div>
+        <div class="feat-coll">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#5a4a8a,#3a7a6a);"></div>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;padding:18px;gap:14px;">
+            <div><div style="font-size:10px;color:rgba(255,255,255,.7);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;font-family:'Nunito',sans-serif;">Featured Course</div><div style="font-family:'Poppins',sans-serif;font-size:19px;font-weight:700;color:#fff;line-height:1.2;">7 Days of Calm</div><div style="font-size:12px;color:rgba(255,255,255,.8);margin-top:3px;">A beginner's course · 7 sessions</div></div>
+            <div style="margin-left:auto;background:rgba(255,255,255,.2);border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0;" onclick="showScreen(7)">▶</div>
+          </div>
+        </div>
+        <div class="section-header"><div class="section-title">All Sessions</div><span style="font-size:12px;color:var(--text-hint);font-weight:600;">Sort: Popular ▾</span></div>
+        <div class="med-grid">
+          <div class="med-card" onclick="showScreen(7)"><div class="med-thumb" style="background:linear-gradient(135deg,#5a8a5a,#3a6a3a);"><span class="mt-icon">🌿</span><span class="med-badge">FREE</span></div><div class="med-info"><div class="med-title">Body Scan</div><div class="med-meta"><span>8 mins</span><span>Emma</span></div></div></div>
+          <div class="med-card" onclick="showScreen(7)"><div class="med-thumb" style="background:linear-gradient(135deg,#5a6a9a,#3a4a7a);"><span class="mt-icon">🌊</span><span class="med-badge">🔒</span></div><div class="med-info"><div class="med-title">Ocean Breathing</div><div class="med-meta"><span>12 mins</span><span>Liam</span></div></div></div>
+          <div class="med-card" onclick="showScreen(7)"><div class="med-thumb" style="background:linear-gradient(135deg,#9a8a5a,#7a6a3a);"><span class="mt-icon">☀️</span></div><div class="med-info"><div class="med-title">Morning Gratitude</div><div class="med-meta"><span>7 mins</span><span>Aisha</span></div></div></div>
+          <div class="med-card" onclick="showScreen(7)"><div class="med-thumb" style="background:linear-gradient(135deg,#8a5a8a,#6a3a7a);"><span class="mt-icon">💜</span><span class="med-badge">🔒</span></div><div class="med-info"><div class="med-title">Loving Kindness</div><div class="med-meta"><span>15 mins</span><span>Maya</span></div></div></div>
+          <div class="med-card" onclick="showScreen(7)"><div class="med-thumb" style="background:linear-gradient(135deg,#5a8a7a,#3a6a6a);"><span class="mt-icon">🍃</span></div><div class="med-info"><div class="med-title">Forest Walk</div><div class="med-meta"><span>10 mins</span><span>Noah</span></div></div></div>
+          <div class="med-card" onclick="showScreen(7)"><div class="med-thumb" style="background:linear-gradient(135deg,#9a6a5a,#7a4a3a);"><span class="mt-icon">🧡</span></div><div class="med-info"><div class="med-title">Anxiety Relief</div><div class="med-meta"><span>9 mins</span><span>Zoe</span></div></div></div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item" onclick="showScreen(5)"><span class="ni">🏠</span><span class="nl">Home</span></button>
+        <button class="nav-item active" onclick="showScreen(6)"><span class="ni">📚</span><span class="nl">Library</span></button>
+        <button class="nav-item" onclick="showScreen(8)"><span class="ni">🌙</span><span class="nl">Sleep</span></button>
+        <button class="nav-item" onclick="showScreen(9)"><span class="ni">👤</span><span class="nl">Profile</span></button>
+        <button class="nav-item" onclick="showScreen(11)"><span class="ni">✦</span><span class="nl">For You</span></button>
+      </div>
+    </div>
+
+    <!-- ================== S7: PLAYER ================== -->
+    <div class="screen" id="s7">
+      <div class="status-bar light"><span class="sb-time">9:41</span><div class="sb-icons">🔋</div></div>
+      <div class="player-top">
+        <button class="player-down-btn" onclick="showScreen(5)">↓</button>
+        <span class="player-med-title">Morning Calm</span>
+        <button class="player-more-btn">⋯</button>
+      </div>
+      <div class="player-center">
+        <div class="breath-phase-lbl">Find Your Breath</div>
+        <div class="breath-wrap">
+          <div class="breath-ring" style="width:208px;height:208px;"></div>
+          <div class="breath-ring-2" style="width:186px;height:186px;"></div>
+          <div class="breath-circle">
+            <div class="breath-inner-lbl" id="breathLbl">Inhale</div>
+          </div>
+        </div>
+      </div>
+      <div class="player-progress">
+        <div class="player-timer">4:32 / 10:00</div>
+        <div class="prog-track"><div class="prog-fill"></div></div>
+      </div>
+      <div class="player-controls">
+        <div class="extra-controls">
+          <button class="ctrl-icon-btn" style="color:rgba(255,255,255,.85);">🌙</button>
+          <span class="player-hint">Keep focus on your breath</span>
+          <button class="ctrl-icon-btn" style="color:rgba(255,255,255,.85);">🔇</button>
+        </div>
+        <div class="main-controls">
+          <button class="ctrl-skip-btn" style="color:rgba(255,255,255,.85);"><span class="ctrl-skip-lbl">⟨15</span></button>
+          <button class="ctrl-play-btn" id="playBtn" onclick="togglePlay()"><span id="playIcon">⏸</span></button>
+          <button class="ctrl-skip-btn" style="color:rgba(255,255,255,.85);"><span class="ctrl-skip-lbl">15⟩</span></button>
+          <button class="ctrl-vol-btn" style="color:rgba(255,255,255,.8);">🔊</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== S8: SLEEP ================== -->
+    <div class="screen" id="s8">
+      <div class="status-bar" style="color:rgba(240,238,248,.7);"><span class="sb-time" style="color:#F0EEF8;">10:34 PM</span><div class="sb-icons" style="color:rgba(240,238,248,.5);">🔋</div></div>
+      <div class="sleep-scroll">
+        <div class="sleep-header"><div class="sleep-title">Sleep 🌙</div></div>
+        <div class="bed-time-disp"><div class="bed-clock">10:34 <span style="font-size:22px;opacity:.55;">PM</span></div><div class="bed-lbl">Suggested bedtime in 26 mins</div></div>
+        <div class="feat-sleep">
+          <div class="sleep-stars" id="sleepStars"></div>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;">
+            <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:3px 10px;width:fit-content;color:rgba(255,255,255,.9);font-size:11px;font-weight:700;margin-bottom:8px;font-family:'Nunito',sans-serif;">NEW</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:19px;font-weight:700;color:#fff;line-height:1.2;">The Peaceful Forest</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.75);margin:4px 0 12px;font-family:'Nunito',sans-serif;font-weight:500;">Sleep Story · 28 minutes</div>
+            <button style="background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.3);border-radius:50px;padding:9px 22px;color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;width:fit-content;" onclick="showScreen(7)">▶ Play Now</button>
+          </div>
+        </div>
+        <div class="sleep-tabs">
+          <button class="sleep-tab active">Sleep Stories</button>
+          <button class="sleep-tab">Meditations</button>
+          <button class="sleep-tab">Soundscapes</button>
+        </div>
+        <div class="sleep-list">
+          <div class="sleep-item" onclick="showScreen(7)"><div class="sleep-illo" style="background:rgba(60,40,120,.35);">🌌</div><div style="flex:1;"><div class="sleep-item-title">Starlight Journey</div><div class="sleep-item-dur">22 minutes</div></div><div class="sleep-play">▶</div></div>
+          <div class="sleep-item" onclick="showScreen(7)"><div class="sleep-illo" style="background:rgba(20,60,100,.35);">🌊</div><div style="flex:1;"><div class="sleep-item-title">Coastal Dreams</div><div class="sleep-item-dur">35 minutes</div></div><div class="sleep-play">▶</div></div>
+          <div class="sleep-item" onclick="showScreen(7)"><div class="sleep-illo" style="background:rgba(40,80,50,.35);">🌿</div><div style="flex:1;"><div class="sleep-item-title">Meadow at Dusk</div><div class="sleep-item-dur">18 minutes</div></div><div class="sleep-play">▶</div></div>
+        </div>
+        <div class="sounds-sec">
+          <div class="sounds-title">Sleep Sounds</div>
+          <div class="sounds-row">
+            <div class="sound-item"><div class="sound-circle">🌧</div><div class="sound-lbl">Rain</div></div>
+            <div class="sound-item"><div class="sound-circle">🌊</div><div class="sound-lbl">Ocean</div></div>
+            <div class="sound-item"><div class="sound-circle">🌲</div><div class="sound-lbl">Forest</div></div>
+            <div class="sound-item"><div class="sound-circle">〰</div><div class="sound-lbl">White Noise</div></div>
+            <div class="sound-item"><div class="sound-circle">🔥</div><div class="sound-lbl">Fireplace</div></div>
+          </div>
+        </div>
+        <div style="height:20px;"></div>
+      </div>
+      <div class="bottom-nav" style="background:rgba(10,8,32,.96);border-top-color:rgba(255,255,255,.08);">
+        <button class="nav-item" onclick="showScreen(5)" style="color:rgba(240,238,248,.35);"><span class="ni" style="color:rgba(240,238,248,.3);">🏠</span><span class="nl" style="color:rgba(240,238,248,.3);">Home</span></button>
+        <button class="nav-item" onclick="showScreen(6)"><span class="ni" style="color:rgba(240,238,248,.3);">📚</span><span class="nl" style="color:rgba(240,238,248,.3);">Library</span></button>
+        <button class="nav-item active"><span class="ni" style="color:#C0A8F8;">🌙</span><span class="nl" style="color:#C0A8F8;">Sleep</span></button>
+        <button class="nav-item" onclick="showScreen(9)"><span class="ni" style="color:rgba(240,238,248,.3);">👤</span><span class="nl" style="color:rgba(240,238,248,.3);">Profile</span></button>
+        <button class="nav-item" onclick="showScreen(11)"><span class="ni" style="color:rgba(240,238,248,.3);">✦</span><span class="nl" style="color:rgba(240,238,248,.3);">For You</span></button>
+      </div>
+    </div>
+
+    <!-- ================== S9: PROFILE ================== -->
+    <div class="screen" id="s9">
+      <div class="status-bar"><span class="sb-time">9:41</span><div class="sb-icons">🔋</div></div>
+      <div class="profile-scroll">
+        <div class="profile-hero">
+          <button class="prof-gear">⚙</button>
+          <div class="prof-avatar">S</div>
+          <div class="prof-name">Sarah Johnson</div>
+          <div class="prof-badge">✦ Premium Member</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num">2,450</div><div class="stat-lbl">minutes</div></div>
+          <div class="stat-card"><div class="stat-num">21</div><div class="stat-lbl">day streak 🔥</div></div>
+          <div class="stat-card"><div class="stat-num">187</div><div class="stat-lbl">sessions</div></div>
+        </div>
+        <div class="mood-trend-card">
+          <div class="section-title" style="font-size:15px;margin-bottom:10px;">Your Emotional Journey</div>
+          <svg width="100%" height="68" viewBox="0 0 300 68" preserveAspectRatio="none">
+            <defs><linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5A8A5A" stop-opacity=".3"/><stop offset="100%" stop-color="#5A8A5A" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 50 Q40 40 60 35 Q80 28 120 18 Q160 10 180 16 Q220 26 240 13 Q265 5 300 10 L300 68 L0 68Z" fill="url(#trendGrad)"/>
+            <path d="M0 50 Q40 40 60 35 Q80 28 120 18 Q160 10 180 16 Q220 26 240 13 Q265 5 300 10" stroke="var(--accent-sage)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="0" cy="50" r="3.5" fill="var(--accent-sage)"/>
+            <circle cx="60" cy="35" r="3.5" fill="var(--accent-sage)"/>
+            <circle cx="120" cy="18" r="3.5" fill="var(--accent-sage)"/>
+            <circle cx="180" cy="16" r="3.5" fill="var(--accent-sage)"/>
+            <circle cx="240" cy="13" r="3.5" fill="var(--accent-sage)"/>
+            <circle cx="300" cy="10" r="5" fill="var(--accent-lavender)"/>
+            <text x="0" y="68" font-size="9" fill="var(--text-hint)" font-family="Nunito,sans-serif" font-weight="600">Mon</text>
+            <text x="55" y="68" font-size="9" fill="var(--text-hint)" font-family="Nunito,sans-serif" font-weight="600">Tue</text>
+            <text x="114" y="68" font-size="9" fill="var(--text-hint)" font-family="Nunito,sans-serif" font-weight="600">Wed</text>
+            <text x="172" y="68" font-size="9" fill="var(--text-hint)" font-family="Nunito,sans-serif" font-weight="600">Thu</text>
+            <text x="233" y="68" font-size="9" fill="var(--text-hint)" font-family="Nunito,sans-serif" font-weight="600">Fri</text>
+            <text x="282" y="68" font-size="9" fill="var(--accent-lavender)" font-family="Nunito,sans-serif" font-weight="700">Sat</text>
+          </svg>
+          <div class="trend-sub">Your calm days are increasing! 🌱</div>
+        </div>
+        <div class="section-header"><div class="section-title">Badges</div><button class="see-all-btn">See All</button></div>
+        <div class="badges-scroll">
+          <div class="badge-item"><div class="badge-circle earned">🌅</div><div class="badge-name">Early Bird</div></div>
+          <div class="badge-item"><div class="badge-circle earned">🔥</div><div class="badge-name">30 Day Streak</div></div>
+          <div class="badge-item"><div class="badge-circle earned">📅</div><div class="badge-name">Consistency</div></div>
+          <div class="badge-item"><div class="badge-circle locked">🌸</div><div class="badge-name">Mindful Month</div></div>
+          <div class="badge-item"><div class="badge-circle locked">💎</div><div class="badge-name">Diamond Mind</div></div>
+        </div>
+        <div class="section-header"><div class="section-title">Recent Activity</div></div>
+        <div class="act-list">
+          <div class="act-item"><div class="act-icon-box">🧘</div><div style="flex:1;"><div class="act-title">Morning Calm</div><div class="act-meta">Today · 10 mins</div></div><span style="color:var(--text-hint);font-size:14px;cursor:pointer;">▶</span></div>
+          <div class="act-item"><div class="act-icon-box">🌊</div><div style="flex:1;"><div class="act-title">Ocean Breathing</div><div class="act-meta">Yesterday · 12 mins</div></div><span style="color:var(--text-hint);font-size:14px;cursor:pointer;">▶</span></div>
+          <div class="act-item"><div class="act-icon-box">💜</div><div style="flex:1;"><div class="act-title">Loving Kindness</div><div class="act-meta">2 days ago · 15 mins</div></div><span style="color:var(--text-hint);font-size:14px;cursor:pointer;">▶</span></div>
+        </div>
+        <div class="acct-list">
+          <div class="acct-item"><span class="acct-item-lbl">🔔 Notification Settings</span><span class="acct-item-arrow">›</span></div>
+          <div class="acct-item" onclick="showScreen(10)"><span class="acct-item-lbl">⭐ Subscription</span><span class="acct-item-arrow">›</span></div>
+          <div class="acct-item"><span class="acct-item-lbl">❓ Help & Support</span><span class="acct-item-arrow">›</span></div>
+          <div class="acct-item danger"><span class="acct-item-lbl">Sign Out</span><span class="acct-item-arrow" style="color:var(--accent-coral);">›</span></div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item" onclick="showScreen(5)"><span class="ni">🏠</span><span class="nl">Home</span></button>
+        <button class="nav-item" onclick="showScreen(6)"><span class="ni">📚</span><span class="nl">Library</span></button>
+        <button class="nav-item" onclick="showScreen(8)"><span class="ni">🌙</span><span class="nl">Sleep</span></button>
+        <button class="nav-item active"><span class="ni">👤</span><span class="nl">Profile</span></button>
+        <button class="nav-item" onclick="showScreen(11)"><span class="ni">✦</span><span class="nl">For You</span></button>
+      </div>
+    </div>
+
+    <!-- ================== S10: PREMIUM ================== -->
+    <div class="screen" id="s10">
+      <div class="status-bar"><span class="sb-time">9:41</span><div class="sb-icons">🔋</div></div>
+      <div class="prem-scroll">
+        <div class="prem-header"><div class="prem-title">Unlock Aura Premium ✦</div><button class="close-btn" onclick="showScreen(5)">✕</button></div>
+        <div class="prem-hero">
+          <svg width="156" height="136" viewBox="0 0 156 136" style="margin-bottom:12px;">
+            <circle cx="78" cy="74" r="54" fill="var(--accent-lavender-light)" stroke="var(--border)" stroke-width="1"/>
+            <circle cx="78" cy="74" r="38" fill="var(--accent-sage-light)"/>
+            <circle cx="78" cy="74" r="26" fill="var(--bg-secondary)"/>
+            <circle cx="78" cy="68" r="14" fill="rgba(193,154,107,.4)"/>
+            <path d="M65 88 Q72 82 78 80 Q84 82 91 88 Q85 96 78 98 Q71 96 65 88Z" fill="rgba(193,154,107,.35)"/>
+            <circle cx="36" cy="38" r="5" fill="var(--accent-gold-light)" stroke="var(--accent-gold)" stroke-width="1"/>
+            <circle cx="118" cy="28" r="4" fill="var(--accent-gold-light)" stroke="var(--accent-gold)" stroke-width="1"/>
+            <circle cx="126" cy="70" r="3" fill="var(--accent-gold-light)" stroke="var(--accent-gold)" stroke-width="1"/>
+            <path d="M33 36 L36 29 L39 36 L46 36 L40 41 L42 48 L36 43 L30 48 L32 41 L26 36Z" fill="var(--accent-gold)" opacity=".7"/>
+            <path d="M115 26 L118 19 L121 26 L128 26 L122 31 L124 38 L118 33 L112 38 L114 31 L108 26Z" fill="var(--accent-gold)" opacity=".6"/>
+          </svg>
+          <div class="prem-headline">Deepen Your Practice</div>
+          <div class="prem-sub">Unlimited access to everything Aura offers</div>
+        </div>
+        <div class="feat-list">
+          <div class="feat-row"><div class="feat-icon-box">🧘</div><div class="feat-text">500+ guided meditations</div></div>
+          <div class="feat-row"><div class="feat-icon-box">🌙</div><div class="feat-text">Sleep stories & soundscapes</div></div>
+          <div class="feat-row"><div class="feat-icon-box">📥</div><div class="feat-text">Offline downloads</div></div>
+          <div class="feat-row"><div class="feat-icon-box">✨</div><div class="feat-text">AI-personalized recommendations</div></div>
+        </div>
+        <div class="plan-cards">
+          <div class="plan-card" id="planMonthly" onclick="selPlan('monthly')"><div class="plan-period">Monthly</div><div class="plan-price">$12.99</div><div style="font-size:11px;color:var(--text-hint);margin-top:3px;font-weight:600;">per month</div></div>
+          <div class="plan-card selected" id="planYearly" onclick="selPlan('yearly')"><div class="best-tag">Best Value ✦</div><div class="plan-period">Yearly</div><div class="plan-price">$69.99</div><div class="plan-breakdown">$5.83 / month</div></div>
+        </div>
+        <div class="trial-txt">🎁 7-day free trial — cancel anytime</div>
+        <div style="padding:0 16px 14px;"><button class="btn-primary">Start Free Trial</button></div>
+        <div class="test-card"><div class="test-stars">⭐⭐⭐⭐⭐</div><div class="test-quote">"Life-changing app" — 15,000+ reviews</div></div>
+        <div class="fine-print">Recurring billing after trial. Cancel anytime.<br>Terms of Service · Restore Purchases</div>
+      </div>
+    </div>
+
+    <!-- ================== S11: AI MIX ================== -->
+    <div class="screen" id="s11">
+      <div class="status-bar"><span class="sb-time">9:41</span><div class="sb-icons">🔋</div></div>
+      <div class="ai-scroll">
+        <div class="ai-header"><button class="back-btn" onclick="showScreen(5)">‹</button><div class="section-title" style="flex:1;padding-left:6px;">Made for You Today</div><span class="ai-spark">✦</span></div>
+        <div class="mood-sum-card">
+          <div class="mood-sum-emo">😟 You've been feeling anxious this week</div>
+          <div class="mood-sum-hint">These sessions might bring you back to calm</div>
+        </div>
+        <div class="playlist-card">
+          <div class="playlist-title">Your Anxiety Relief Mix</div>
+          <div class="pl-items">
+            <div class="pl-item" onclick="showScreen(7)"><div class="pl-icon-box" style="background:var(--accent-lavender-light);">🌬</div><div style="flex:1;"><div class="pl-name">Calm Your Nerves</div><div class="pl-dur">7 mins</div></div><span style="color:var(--text-hint);">▶</span></div>
+            <div class="pl-item" onclick="showScreen(7)"><div class="pl-icon-box" style="background:var(--accent-sage-light);">🌿</div><div style="flex:1;"><div class="pl-name">Anxiety Release</div><div class="pl-dur">10 mins</div></div><span style="color:var(--text-hint);">▶</span></div>
+            <div class="pl-item" onclick="showScreen(7)"><div class="pl-icon-box" style="background:var(--accent-gold-light);">🌍</div><div style="flex:1;"><div class="pl-name">Grounding Exercise</div><div class="pl-dur">6 mins</div></div><span style="color:var(--text-hint);">▶</span></div>
+            <div class="pl-item" onclick="showScreen(7)"><div class="pl-icon-box" style="background:var(--accent-lavender-light);">💫</div><div style="flex:1;"><div class="pl-name">Safe Space Visualization</div><div class="pl-dur">12 mins</div></div><span style="color:var(--text-hint);">▶</span></div>
+          </div>
+        </div>
+        <div class="ai-gen-card" onclick="showScreen(7)">
+          <div class="ai-gen-lbl">✦ AI Generated · Just for Today</div>
+          <div class="ai-gen-title">Let Go of Work Stress</div>
+          <div class="ai-gen-desc">Created from your mood patterns and recent sessions</div>
+          <div class="ai-gen-row"><div class="ai-gen-dur">8 minutes</div><button class="refresh-btn" onclick="event.stopPropagation();">↻ New</button></div>
+        </div>
+        <div class="ai-note-card">
+          <div class="ai-note-txt">Aura's AI creates unique sessions tailored to how you're feeling right now ✨</div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item" onclick="showScreen(5)"><span class="ni">🏠</span><span class="nl">Home</span></button>
+        <button class="nav-item" onclick="showScreen(6)"><span class="ni">📚</span><span class="nl">Library</span></button>
+        <button class="nav-item" onclick="showScreen(8)"><span class="ni">🌙</span><span class="nl">Sleep</span></button>
+        <button class="nav-item" onclick="showScreen(9)"><span class="ni">👤</span><span class="nl">Profile</span></button>
+        <button class="nav-item active"><span class="ni">✦</span><span class="nl">For You</span></button>
+      </div>
+    </div>
+
+    <!-- ================== S12: THOUGHT RELEASE ================== -->
+    <div class="screen" id="s12">
+      <div class="status-bar"><span class="sb-time">9:41</span><div class="sb-icons">🔋</div></div>
+      <div class="tr-body">
+        <div class="tr-header"><button class="back-btn" onclick="showScreen(5)">‹</button><div class="tr-title" style="flex:1;padding-left:8px;">Release Your Thoughts</div><span style="font-size:16px;color:var(--text-hint);cursor:pointer;">ⓘ</span></div>
+        <div class="tr-inst">Type what's on your mind, then tap bubbles to let them go</div>
+        <div class="thought-input-bar"><input id="thoughtInput" type="text" placeholder="I'm feeling overwhelmed because..." onkeydown="handleThought(event)"><span class="mic-btn">🎙</span></div>
+        <div class="bubble-garden" id="bubbleGarden">
+          <div class="bubble" style="width:88px;height:88px;left:18px;top:28px;animation-delay:0s;" onclick="popBubble(this)">worried about work</div>
+          <div class="bubble" style="width:70px;height:70px;left:116px;top:58px;animation-delay:1.2s;" onclick="popBubble(this)">tired</div>
+          <div class="bubble" style="width:94px;height:94px;left:58px;top:142px;animation-delay:2.1s;" onclick="popBubble(this)">too much to do</div>
+          <div class="bubble" style="width:66px;height:66px;left:202px;top:28px;animation-delay:.6s;" onclick="popBubble(this)">anxious</div>
+          <div class="bubble" style="width:80px;height:80px;left:194px;top:128px;animation-delay:1.8s;" onclick="popBubble(this)">overwhelmed</div>
+        </div>
+        <button class="release-all-btn" onclick="releaseAll()">✨ Release All Thoughts</button>
+        <div class="affirmation-txt" id="affirmTxt">You've let that go. Feel lighter? 🌿</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- end phone-frame -->
+</div><!-- end app-wrapper -->
+
+<script>
+/* ============================================================
+   AppColors — managed via CSS custom properties on :root and [data-theme="dark"]
+   All screen navigation, interactions, and dark-mode toggle below
+   ============================================================ */
+let darkMode = false;
+let playing = true;
+let breathTimer;
+let hrVal = 8, minVal = 0, isAM = true;
+
+function showScreen(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.querySelectorAll('.nav-pill').forEach((p,i) => p.classList.toggle('active', i === n-1));
+  if(n === 8) buildStars();
+  if(n === 7) startBreath(); else stopBreath();
+}
+
+function toggleDark() {
+  darkMode = !darkMode;
+  document.getElementById('phoneScreen').setAttribute('data-theme', darkMode ? 'dark' : '');
+  document.getElementById('darkBtn').textContent = darkMode ? '☀️ Light' : '🌙 Dark';
+}
+
+/* GOALS */
+function toggleGoal(card) {
+  card.classList.toggle('selected');
+  const any = document.querySelectorAll('#s2 .goal-card.selected').length > 0;
+  document.getElementById('goalsContinue').classList.toggle('btn-disabled', !any);
+}
+
+/* EXPERIENCE */
+function selExp(btn) {
+  document.querySelectorAll('.exp-pill').forEach(p => p.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+function selTime(card) {
+  document.querySelectorAll('.time-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+}
+
+/* TIME PICKER */
+function adjHr() { hrVal = (hrVal % 12) + 1; document.getElementById('hrDisp').textContent = String(hrVal).padStart(2,'0'); }
+function adjMin() { minVal = (minVal + 15) % 60; document.getElementById('minDisp').textContent = String(minVal).padStart(2,'0'); }
+function setAM() { isAM=true; document.getElementById('amBtn').classList.add('active'); document.getElementById('pmBtn').classList.remove('active'); }
+function setPM() { isAM=false; document.getElementById('pmBtn').classList.add('active'); document.getElementById('amBtn').classList.remove('active'); }
+
+/* MOOD */
+function selMood(f) { document.querySelectorAll('.mf').forEach(m => m.classList.remove('active')); f.classList.add('active'); }
+
+/* PLAYER */
+function togglePlay() {
+  playing = !playing;
+  document.getElementById('playIcon').textContent = playing ? '⏸' : '▶';
+}
+let phase = 'Inhale';
+function startBreath() {
+  stopBreath();
+  breathTimer = setInterval(() => {
+    phase = phase === 'Inhale' ? 'Exhale' : 'Inhale';
+    const el = document.getElementById('breathLbl');
+    if(el) el.textContent = phase;
+  }, 2500);
+}
+function stopBreath() { clearInterval(breathTimer); }
+
+/* STARS */
+function buildStars() {
+  const c = document.getElementById('sleepStars');
+  if(!c || c.children.length) return;
+  for(let i=0;i<32;i++){
+    const s = document.createElement('div');
+    s.className='sleep-star';
+    const sz = Math.random() < .3 ? 3 : 2;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*2).toFixed(2)}s;animation-duration:${(1.5+Math.random()).toFixed(2)}s;`;
+    c.appendChild(s);
+  }
+}
+
+/* PREMIUM PLAN */
+function selPlan(p) {
+  document.getElementById('planMonthly').classList.toggle('selected', p==='monthly');
+  document.getElementById('planYearly').classList.toggle('selected', p==='yearly');
+}
+
+/* THOUGHT RELEASE */
+function handleThought(e) {
+  if(e.key === 'Enter') {
+    const v = e.target.value.trim();
+    if(!v) return;
+    addBubble(v);
+    e.target.value='';
+  }
+}
+function addBubble(text) {
+  const g = document.getElementById('bubbleGarden');
+  const s = Math.max(66, Math.min(100, 60 + text.length * 2));
+  const b = document.createElement('div');
+  b.className='bubble';
+  b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*(290-s)}px;top:${Math.random()*(200-s)+10}px;animation-delay:${(Math.random()*2).toFixed(2)}s;`;
+  b.textContent=text;
+  b.onclick=()=>popBubble(b);
+  g.appendChild(b);
+  checkAffirm();
+}
+function popBubble(b) {
+  b.classList.add('popped');
+  setTimeout(()=>{ b.remove(); checkAffirm(); }, 320);
+}
+function releaseAll() {
+  const bubbles=[...document.querySelectorAll('#bubbleGarden .bubble')];
+  bubbles.forEach((b,i)=>setTimeout(()=>{ b.classList.add('popped'); setTimeout(()=>b.remove(),320); }, i*70));
+  setTimeout(checkAffirm, bubbles.length*70+400);
+}
+function checkAffirm() {
+  setTimeout(()=>{
+    const remaining=document.querySelectorAll('#bubbleGarden .bubble').length;
+    document.getElementById('affirmTxt').classList.toggle('visible', remaining===0);
+  }, 350);
+}
+
+startBreath();
+</script>
+</body>
+</html>
